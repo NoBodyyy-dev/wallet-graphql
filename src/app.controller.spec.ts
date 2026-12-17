@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 import { AppController } from './app.controller.js';
 
-describe('AppController', () => {
+describe('Health check', () => {
   let appController: AppController;
 
   beforeEach(() => {
     appController = new AppController();
   });
 
-  it('/health', () => {
+  it('answers "ok"', () => {
     expect(appController.health()).toBe('ok');
   });
 });
