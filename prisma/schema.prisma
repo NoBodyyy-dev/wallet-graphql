@@ -48,6 +48,8 @@ model Transaction {
   @@index([accountFromId], where: raw("status = 'HELD'"))
   @@index([accountFromId, id])
   @@index([accountToId, id])
+  @@index([accountFromId, createdAt(sort: Desc), id(sort: Desc)])
+  @@index([accountToId, createdAt(sort: Desc), id(sort: Desc)])
   @@index([parentId])
   @@map("transactions")
 }

@@ -1,8 +1,11 @@
 import { Module } from '@nestjs/common';
+import { TransactionsModule } from '../transactions/transactions.module.js';
+import { AccountsResolver } from './account.resolver.js';
 import { AccountsService } from './account.service.js';
 
 @Module({
-  providers: [AccountsService],
+  imports: [TransactionsModule],
+  providers: [AccountsService, AccountsResolver],
   exports: [AccountsService],
 })
 export class AccountsModule {}
