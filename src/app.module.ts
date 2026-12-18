@@ -14,6 +14,7 @@ import { LedgerModule } from './ledger/ledger.module.js';
       driver: ApolloDriver,
       autoSchemaFile: true,
       playground: false,
+      introspection: true,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
     PrismaModule,
